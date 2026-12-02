@@ -4,29 +4,20 @@ A Claude skill that proofreads SEO web copy, blog posts and website content docu
 
 Version 2.1 (2 December 2026).
 
-## Install in the Claude app (claude.ai)
-
-1. Download the skill: https://github.com/geraldho81/seo-proofread/releases/latest/download/seo-proofread.zip
-2. In Claude, open Customize, then Skills. Click "+", choose "Create skill", then "Upload a skill", and pick the zip.
-3. Turn on code execution in Settings, then Capabilities. On a Team or Enterprise plan, an owner turns it on under Organization settings, then Plugins & skills, and can upload the skill once for the whole team.
-
 ## Install in Claude Code
 
-You need Git and Python 3.
+Paste this page's link into Claude Code and say "install this skill". Claude runs the steps below.
 
-macOS or Linux:
+1. If the folder `~/.claude/skills/seo-proofread` already exists and holds a `.git` folder, update it: `git -C ~/.claude/skills/seo-proofread pull`. If it exists without `.git`, rename it to `seo-proofread-old` first.
+2. Otherwise install it: `git clone https://github.com/geraldho81/seo-proofread.git ~/.claude/skills/seo-proofread`
+3. Check that `~/.claude/skills/seo-proofread/SKILL.md` exists and that `python3 --version` (or `python --version` on Windows) prints Python 3.
+4. Tell the user it is installed, and to start a new Claude Code session if `/seo-proofread` does not appear yet.
 
-```
-git clone https://github.com/geraldho81/seo-proofread.git ~/.claude/skills/seo-proofread
-```
+You need Git and Python 3. To update later, say "update the seo-proofread skill", or run step 1.
 
-Windows (PowerShell):
+## Install in the Claude app (claude.ai)
 
-```
-git clone https://github.com/geraldho81/seo-proofread.git "$env:USERPROFILE\.claude\skills\seo-proofread"
-```
-
-If an older copy already sits in that folder, rename or delete it first. Then start a new Claude Code session. To update later, run `git pull` inside that folder.
+The Claude app adds skills only by upload. Download https://github.com/geraldho81/seo-proofread/releases/latest/download/seo-proofread.zip, then open Customize, then Skills, click "+", choose "Create skill", then "Upload a skill", and pick the zip. On a Team or Enterprise plan, an owner can upload it once under Organization settings, then Plugins & skills, and every member gets it.
 
 ## Use it
 
